@@ -1,0 +1,74 @@
+@use "../../../styles/base" as base;
+
+.notification {
+  align-items: flex-start;
+  background: base.$white;
+  border: 0.063rem solid base.$signature-grey-50;
+  border-radius: base.$radius-md;
+  color: base.$text-primary;
+  display: flex;
+  gap: base.$spacing-md;
+  padding: base.$spacing-xl;
+
+  @include base.respond-to(tablet) {
+    gap: base.$spacing-xl;
+    padding: base.$spacing-3xl;
+  }
+
+  &__icon {
+    display: flex;
+
+    svg {
+      fill: base.$signature-grey-900;
+    }
+  }
+
+  &__separator {
+    align-self: stretch;
+    border-radius: base.$radius-md;
+    height: auto;
+    width: 0.25rem;
+
+    @include base.respond-to(tablet) {
+      width: 0.5rem;
+    }
+
+    &--information {
+      background: base.$highlight-cyan-600;
+    }
+
+    &--warning {
+      background: base.$highlight-orange-700;
+    }
+
+    &--severe {
+      background: base.$special-red-800;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: base.$spacing-lg;
+
+    &--title {
+      @include base.heading-five;
+
+      color: base.$text-primary;
+    }
+
+    &--description {
+      @include base.paragraph-md;
+
+      color: base.$text-primary;
+    }
+
+    &--link {
+      @include base.link;
+
+      align-self: flex-start;
+      color: base.$text-link;
+    }
+  }
+}

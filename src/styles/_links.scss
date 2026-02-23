@@ -1,0 +1,21 @@
+@use "./colours" as colours;
+@use "./typography" as typography;
+
+@mixin link {
+  @include typography.label-md-link;
+
+  text-decoration-thickness: 0.063rem;
+  text-underline-offset: 0.25rem;
+
+  &:hover {
+    text-decoration-thickness: 0.125rem;
+  }
+
+  &:focus-visible {
+    background-color: #ffdb1b;
+    color: colours.$text-primary;
+    outline: 0;
+    text-decoration-color: colours.$text-primary;
+    text-decoration-thickness: 0.125rem;
+  }
+}

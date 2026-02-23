@@ -1,0 +1,18 @@
+@use "sass:map";
+
+$breakpoints: (
+  tablet: 52.125rem,
+  desktop: 80rem,
+);
+
+@mixin respond-to($device) {
+  $size: map.get($breakpoints, $device);
+
+  @if $size != null and $size != 0 {
+    @media (min-width: $size) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}

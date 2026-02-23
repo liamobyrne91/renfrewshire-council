@@ -1,0 +1,60 @@
+@use "../../../styles/base" as base;
+
+.toggle {
+  align-items: center;
+  display: inline-flex;
+  gap: base.$spacing-sm;
+
+  &__input {
+    appearance: none;
+    background-color: base.$signature-grey-300;
+    border-radius: 9999px;
+    cursor: pointer;
+    flex-shrink: 0;
+    height: 20px;
+    position: relative;
+    transition: background-color 0.3s ease;
+    width: 40px;
+
+    &::before {
+      background-color: base.$white;
+      border-radius: 50%;
+      content: "";
+      height: 16px;
+      left: 2px;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform 0.3s ease;
+      width: 16px;
+    }
+
+    &:hover:not(:checked) {
+      background-color: base.$text-tertiary;
+    }
+
+    &:checked {
+      background-color: base.$signature-pink-700;
+
+      &::before {
+        transform: translate(20px, -50%);
+      }
+    }
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.1rem;
+    }
+  }
+
+  &__label {
+    @include base.label-md;
+    cursor: pointer;
+  }
+
+  &__quantity {
+    @include base.label-xs;
+    color: base.$text-tertiary;
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,67 @@
+@use "../../../styles/base" as base;
+
+.pagination {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: base.$spacing-3xl;
+  width: fit-content;
+
+  @include base.respond-to(tablet) {
+    align-items: flex-end;
+    flex-flow: row wrap;
+  }
+
+  &__list {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: base.$spacing-lg;
+    list-style-type: none;
+    margin: 0;
+    padding: base.$spacing-none;
+  }
+
+  &__item--current {
+    .pagination__link {
+      @include base.paragraph-md-bold;
+    }
+  }
+
+  &__item--ellipsis {
+    @include base.paragraph-md;
+
+    color: base.$text-primary;
+  }
+
+  &__link {
+    @include base.paragraph-md-link;
+
+    color: base.$text-primary;
+    padding: base.$spacing-none base.$spacing-md;
+
+    &:hover {
+      color: base.$text-link;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      background-color: #ffdb1b;
+      box-shadow: 0 0.25rem 0 0 base.$text-primary;
+      outline: none;
+      text-decoration: none;
+    }
+  }
+
+  &__link-title {
+    @include base.paragraph-md-bold;
+  }
+
+  &__previous .pagination__link,
+  &__next .pagination__link {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: base.$spacing-md;
+  }
+}

@@ -1,0 +1,45 @@
+@use "../../../styles/base" as base;
+
+.form-field__input {
+  @include base.paragraph-md;
+
+  background-color: base.$signature-grey-a100;
+  border: none;
+  border-radius: base.$radius-md;
+  box-shadow:
+    0 0 0 0.063rem base.$signature-grey-500,
+    0 0.125rem 0 0 base.$signature-dark-blue-900;
+  height: 2rem;
+  max-width: var(--input-max-width, 18rem);
+  padding: base.$spacing-md base.$spacing-lg;
+  padding-right: var(--input-padding-right);
+  width: var(--input-width, stretch);
+
+  &:hover {
+    background-color: base.$white;
+    box-shadow:
+      0 0 0 0.063rem base.$black,
+      0 0.125rem 0 0 base.$signature-grey-900;
+  }
+
+  &:focus-visible {
+    background-color: base.$white;
+    box-shadow: 0 0 0 0.125rem base.$signature-grey-900;
+    outline: 0.25rem solid #ffdb1b;
+    outline-offset: 0.25rem;
+  }
+
+  &:disabled {
+    background-color: base.$signature-grey-a100;
+    box-shadow: 0 0 0 0.063rem base.$signature-grey-100;
+    cursor: not-allowed;
+  }
+
+  &:invalid,
+  &--error {
+    background-color: base.$white;
+    box-shadow:
+      0 0 0 0.063rem base.$special-red-800,
+      0 0.125rem 0 0 base.$special-red-800;
+  }
+}

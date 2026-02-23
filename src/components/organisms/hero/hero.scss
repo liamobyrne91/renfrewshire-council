@@ -1,0 +1,92 @@
+@use "../../../styles/base" as base;
+
+.hero {
+  background-color: base.$signature-dark-blue-500;
+  border-bottom: 0.063rem solid base.$signature-grey-100;
+  display: flex;
+  gap: base.$spacing-3xl;
+  max-width: 84.5rem;
+  padding: base.$spacing-none base.$spacing-2xl;
+  width: stretch;
+
+  @include base.respond-to(tablet) {
+    padding: base.$spacing-none base.$spacing-xl;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: base.$spacing-4xl;
+    padding: base.$spacing-3xl base.$spacing-none;
+
+    @include base.respond-to(tablet) {
+      padding: base.$spacing-4xl base.$spacing-none;
+    }
+
+    @include base.respond-to(desktop) {
+      padding: base.$spacing-9xl base.$spacing-none;
+    }
+  }
+
+  &__heading {
+    @include base.heading-one;
+    color: base.$text-white;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: base.$spacing-lg;
+    padding: base.$spacing-md;
+  }
+
+  &__who,
+  &__amount,
+  &__status,
+  &__opening,
+  &__closing {
+    align-items: flex-start;
+    display: flex;
+    gap: base.$spacing-md;
+
+    @include base.respond-to(tablet) {
+      align-items: center;
+    }
+  }
+
+  &__information {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: base.$spacing-md;
+
+    @include base.respond-to(tablet) {
+      align-items: center;
+      flex-direction: row;
+    }
+  }
+
+  &__placeholder {
+    @include base.heading-five;
+    color: base.$text-white;
+    width: 10.625rem;
+  }
+
+  &__value {
+    @include base.label-md;
+    color: base.$text-white;
+  }
+
+  &__status-value {
+    @include base.label-md;
+  }
+
+  &__image {
+    display: none;
+
+    @include base.respond-to(desktop) {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}

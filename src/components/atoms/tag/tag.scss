@@ -1,0 +1,27 @@
+@use "../../../styles/base" as base;
+
+.tag {
+  background-color: base.$white;
+  border-radius: base.$radius-md;
+  display: inline-flex;
+  padding: base.$spacing-xs;
+  place-items: center;
+  width: fit-content;
+
+  &--open svg {
+    fill: base.$highlight-cyan-600;
+    vertical-align: bottom;
+  }
+
+  &--closed svg {
+    fill: base.$special-red-800;
+    vertical-align: bottom;
+  }
+
+  &__text {
+    @include base.label-sm;
+
+    padding: base.$spacing-none base.$spacing-xs;
+    text-align: center;
+  }
+}

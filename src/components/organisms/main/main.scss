@@ -1,0 +1,33 @@
+@use "../../../styles/base" as base;
+
+.main {
+  &__menu--top {
+    column-count: 1;
+    display: block;
+    gap: base.$spacing-6xl;
+    list-style: none;
+    margin: 0;
+    padding: base.$spacing-3xl base.$spacing-2xl;
+
+    @include base.respond-to(tablet) {
+      column-count: 2;
+      padding: base.$spacing-3xl base.$spacing-xl;
+    }
+
+    --max-width: stretch;
+  }
+
+  &__menu--bottom {
+    background-color: base.$signature-dark-blue-a100;
+    column-count: 1;
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: base.$spacing-3xl base.$spacing-2xl;
+
+    @include base.respond-to(tablet) {
+      column-count: 3;
+      padding: base.$spacing-3xl base.$spacing-xl;
+    }
+  }
+}

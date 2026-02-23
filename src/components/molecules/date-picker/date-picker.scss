@@ -1,0 +1,143 @@
+@use "../../../styles/base" as base;
+
+:host {
+  display: inline-block;
+  position: relative;
+}
+
+.date-picker {
+  &__input {
+    @include base.paragraph-md;
+
+    background-color: base.$signature-grey-a100;
+    border: none;
+    border-radius: base.$radius-md;
+    box-shadow:
+      0 0 0 0.063rem base.$signature-grey-500,
+      0 0.125rem 0 0 base.$signature-dark-blue-900;
+    height: 2rem;
+    max-width: 18rem;
+    padding: base.$spacing-md base.$spacing-lg;
+    width: stretch;
+
+    &:hover {
+      background-color: base.$white;
+      box-shadow:
+        0 0 0 0.063rem base.$black,
+        0 0.125rem 0 0 base.$signature-grey-900;
+    }
+
+    &:focus-visible {
+      background-color: base.$white;
+      box-shadow: 0 0 0 0.125rem base.$signature-grey-900;
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.25rem;
+    }
+  }
+
+  &__button {
+    background-color: base.$signature-pink-700;
+    border: none;
+    border-bottom: 0.125rem solid base.$signature-dark-blue-900;
+    border-radius: base.$radius-md;
+    color: base.$text-white;
+    cursor: pointer;
+    margin-top: 0;
+    padding: base.$spacing-md base.$spacing-lg;
+    position: absolute;
+    right: 0.25rem;
+    top: 0.25rem;
+    width: fit-content;
+
+    &:hover {
+      background-color: base.$signature-pink-900;
+      text-decoration-line: underline;
+    }
+
+    &:focus-visible {
+      background-color: base.$signature-pink-900;
+      border-bottom: none;
+      border-top: 0.125rem solid base.$signature-dark-blue-900;
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+      text-decoration-line: none;
+    }
+  }
+
+  &__dialog {
+    background-color: base.$white;
+    border: 0.063rem solid base.$signature-dark-blue-50;
+    border-radius: base.$radius-md;
+    box-shadow:
+      0 0.25rem 0.375rem -0.0625rem rgb(0 0 0 / 10%),
+      0 0 0.25rem 0 rgb(0 0 0 / 7%);
+    padding: base.$spacing-lg;
+    position: absolute;
+    width: 17rem;
+    z-index: 10;
+  }
+
+  &__header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+
+    button {
+      background-color: inherit;
+      border: none;
+      cursor: pointer;
+
+      &:hover {
+        background-color: base.$signature-pink-50;
+      }
+
+      &:focus-visible {
+        background-color: #ffdb1b;
+      }
+    }
+  }
+
+  &__month-year {
+    @include base.paragraph-md-bold;
+  }
+
+  &__table {
+    overflow: hidden;
+  }
+
+  &__dates {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+  }
+}
+
+th {
+  @include base.paragraph-md;
+
+  color: base.$text-tertiary;
+}
+
+td {
+  @include base.paragraph-md;
+
+  color: base.$text-primary;
+  cursor: pointer;
+  outline: none;
+  padding: base.$spacing-sm base.$spacing-none;
+  text-align: center;
+
+  &:hover {
+    background-color: base.$signature-pink-50;
+  }
+
+  &:focus-visible {
+    background-color: #ffdb1b;
+    box-shadow: 0 0.188rem 0 0 base.$black;
+  }
+
+  &[aria-selected="true"] {
+    border: 0.125rem solid base.$black;
+  }
+}

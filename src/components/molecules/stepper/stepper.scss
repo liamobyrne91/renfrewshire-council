@@ -1,0 +1,94 @@
+@use "../../../styles/base" as base;
+
+.stepper {
+  display: flex;
+  flex-direction: row;
+  gap: base.$spacing-2xl;
+
+  &:not(:last-of-type) {
+    padding-bottom: base.$spacing-4xl;
+  }
+
+  &__bullet-container {
+    padding-top: base.$spacing-xs;
+  }
+
+  &__bullet {
+    border-radius: base.$radius-full;
+    height: 1.25rem;
+    line-height: 1.5rem;
+    position: relative;
+    width: 1.25rem;
+
+    &::after {
+      content: "";
+      display: block;
+      height: 5.313rem;
+      left: 0.5rem;
+      position: absolute;
+      right: 50%;
+      transform-origin: 50% -100%;
+      width: 0.25rem;
+      z-index: -1;
+    }
+  }
+
+  &--complete {
+    background: base.$highlight-cyan-700;
+
+    &::after {
+      background: base.$highlight-cyan-700;
+    }
+  }
+
+  &--incomplete {
+    background: base.$signature-grey-100;
+
+    &::after {
+      background: base.$signature-grey-100;
+    }
+  }
+
+  &--active {
+    background: base.$highlight-cyan-700;
+
+    &::after {
+      background: base.$signature-grey-100;
+    }
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    height: 5.313rem;
+    left: 0.5rem;
+    position: absolute;
+    right: 50%;
+    transform-origin: 50% -100%;
+    width: 0.25rem;
+    z-index: -1;
+  }
+
+  &__title {
+    @include base.heading-four;
+
+    color: base.$text-primary;
+    padding-top: base.$spacing-none;
+  }
+
+  &__description {
+    @include base.paragraph-md;
+
+    color: #566b78;
+  }
+
+  &:last-child {
+    .stepper__bullet::after {
+      content: none;
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+}

@@ -1,0 +1,127 @@
+@use "../../../styles/base" as base;
+
+.button {
+  @include base.label-md-bold;
+
+  border-radius: base.$radius-md;
+  cursor: pointer;
+  margin-top: var(--button-margin-top);
+  padding: base.$spacing-lg base.$spacing-2xl;
+  position: var(--button-position);
+  right: var(--button-right);
+  top: var(--button-top);
+  transform: var(--button-transform);
+  width: var(--button-width);
+
+  &--primary {
+    background-color: base.$signature-pink-700;
+    border: none;
+    border-bottom: 0.125rem solid base.$signature-dark-blue-900;
+    color: base.$text-white;
+
+    &:hover {
+      background-color: base.$signature-pink-900;
+      text-decoration-line: underline;
+    }
+
+    &:focus {
+      background-color: base.$signature-pink-900;
+      border-bottom: none;
+      border-top: 0.125rem solid base.$signature-dark-blue-900;
+      outline: none;
+      text-decoration-line: none;
+    }
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  &--secondary {
+    background-color: base.$white;
+    border: 0.125rem solid base.$signature-pink-700;
+    color: base.$text-link;
+
+    &:hover {
+      background-color: base.$signature-pink-a100;
+      border: 0.125rem solid base.$signature-pink-900;
+      color: base.$signature-pink-900;
+      text-decoration-line: underline;
+    }
+
+    &:focus {
+      background-color: base.$signature-pink-a100;
+      border: 0.125rem solid base.$signature-grey-900;
+      color: base.$text-primary;
+      text-decoration-line: none;
+    }
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  &--tertiary {
+    background-color: base.$white;
+    border: 0.125rem solid base.$white;
+    color: base.$text-link;
+    text-decoration-line: underline;
+
+    &:hover {
+      background-color: base.$signature-pink-a100;
+      color: base.$signature-pink-900;
+      text-decoration-line: none;
+    }
+
+    &:focus {
+      background-color: base.$signature-pink-a100;
+      border: 0.125rem solid base.$signature-grey-900;
+      color: base.$text-primary;
+      text-decoration-line: none;
+    }
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  &--quaternary {
+    background-color: base.$white;
+    border: 0.125rem solid base.$white;
+    box-shadow: 0 0.25rem 0.5rem 0 rgb(0 0 0 / 20%);
+    color: base.$text-link;
+
+    &:hover {
+      background-color: base.$signature-pink-a100;
+      border: 0.125rem solid base.$signature-pink-a100;
+      color: base.$text-link;
+      text-decoration-line: underline;
+    }
+
+    &:focus {
+      background-color: base.$signature-pink-a100;
+      border: 0.125rem solid base.$signature-grey-900;
+      box-shadow: none;
+      color: base.$text-primary;
+      text-decoration-line: none;
+    }
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  &:disabled {
+    background: base.$signature-grey-50;
+    border: none;
+    border-radius: base.$radius-md;
+    box-shadow: none;
+    color: base.$text-secondary;
+    cursor: not-allowed;
+    text-decoration-line: none;
+  }
+}

@@ -1,0 +1,65 @@
+@use "../../../styles/base" as base;
+
+summary {
+  @include base.heading-three;
+
+  align-items: center;
+  background-color: base.$white;
+  border-bottom: 0.0625rem solid base.$signature-grey-50;
+  box-shadow: inset 0.0625rem 0 0 0 base.$signature-grey-50;
+  color: base.$text-primary;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: base.$spacing-2xl base.$spacing-3xl;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    color: base.$text-link;
+  }
+
+  &:focus-visible {
+    background-color: #ffdb1b;
+    border: none;
+    border-bottom: 0.25rem solid base.$text-primary;
+    box-shadow: inset 0.0625rem 0 0 0 base.$text-primary;
+    color: base.$text-primary;
+    outline: none;
+
+    .icon-down svg {
+      fill: base.$black;
+    }
+  }
+
+  .icon-down svg {
+    fill: base.$signature-pink-700;
+    transition: transform 0.2s ease;
+  }
+}
+
+details[open] summary {
+  background-color: base.$white;
+  border-bottom: none;
+  box-shadow: inset 0.25rem 0 0 0 base.$signature-pink-700;
+}
+
+details[open] .icon-down svg {
+  fill: base.$signature-pink-700;
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  background-color: base.$white;
+  border-bottom: 0.0625rem solid base.$signature-grey-50;
+  box-shadow: inset 0.25rem 0 0 0 base.$signature-pink-700;
+  padding: base.$spacing-2xl base.$spacing-3xl;
+
+  &__paragraph {
+    @include base.paragraph-md;
+  }
+}

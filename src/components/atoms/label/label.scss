@@ -1,0 +1,58 @@
+@use "../../../styles/base" as base;
+
+.label-group {
+  border-left: 0.25rem solid transparent;
+
+  &__label-row {
+    align-items: baseline;
+    display: flex;
+    gap: base.$spacing-md;
+    margin-bottom: base.$spacing-xs;
+  }
+
+  &__label {
+    @include base.paragraph-md-bold;
+
+    color: base.$text-primary;
+  }
+
+  &__optional {
+    @include base.label-sm;
+
+    color: base.$text-tertiary;
+  }
+
+  &__hint {
+    @include base.label-sm;
+
+    color: base.$text-primary;
+    margin-bottom: base.$spacing-lg;
+  }
+
+  &__error {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: base.$spacing-md;
+    margin-top: base.$spacing-md;
+  }
+
+  &__error-icon {
+    svg {
+      fill: base.$special-red-800;
+    }
+  }
+
+  &__error-text {
+    @include base.paragraph-md-bold;
+
+    color: base.$text-destructive;
+    display: flex;
+    gap: base.$spacing-md;
+  }
+
+  &--error {
+    border-left: 0.25rem solid base.$special-red-800;
+    padding-left: base.$spacing-xl;
+  }
+}

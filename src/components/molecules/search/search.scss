@@ -1,0 +1,25 @@
+@use "../../../styles/base" as base;
+
+.search {
+  background-color: base.$white;
+  padding: base.$spacing-3xl base.$spacing-2xl;
+  position: relative;
+
+  --button-margin-top: 0.625rem;
+  --button-width: stretch;
+  --input-max-width: 100%;
+  --input-width: stretch;
+
+  @include base.respond-to(tablet) {
+    padding: base.$spacing-3xl base.$spacing-xl;
+
+    --button-margin-top: 0;
+    --button-position: absolute;
+    --button-right: 1.313rem;
+    --button-top: 50%;
+    --button-transform: translateY(-50%);
+    --button-width: fit-content;
+    --input-padding-right: 6.25rem;
+    --input-width: stretch;
+  }
+}

@@ -1,0 +1,56 @@
+@use "../../../styles/base" as base;
+
+.list {
+  list-style: none;
+  padding-left: base.$spacing-none;
+
+  &__item {
+    @include base.paragraph-md;
+
+    margin-bottom: base.$spacing-lg;
+    padding-left: base.$spacing-4xl;
+    position: relative;
+  }
+
+  &--bulleted {
+    .list__item {
+      &::before {
+        background-color: base.$signature-pink-700;
+        border-radius: 50%;
+        content: "";
+        height: 0.625rem;
+        left: 0;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0.625rem;
+      }
+    }
+  }
+
+  &--numbered {
+    counter-reset: list-counter;
+
+    .list__item {
+      counter-increment: list-counter;
+
+      &::before {
+        @include base.label-xs;
+
+        align-items: center;
+        background-color: base.$signature-pink-700;
+        border-radius: 50%;
+        color: base.$text-white;
+        content: counter(list-counter);
+        display: flex;
+        height: 1.25rem;
+        justify-content: center;
+        left: 0;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1.25rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+@use "../../../styles/base" as base;
+
+:host([hidden]),
+[hidden] {
+  display: none !important;
+}
+
+.header {
+  align-items: center;
+  background-color: base.$signature-dark-blue-900;
+  display: flex;
+  gap: base.$spacing-sm;
+  justify-content: space-between;
+  padding: base.$spacing-xl;
+
+  &__logo {
+    flex: 11;
+
+    a:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  &__search {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
+
+  &__search--open {
+    @include base.label-md;
+
+    align-items: center;
+    background-color: base.$signature-dark-blue-900;
+    border: none;
+    color: base.$text-white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  &__search--close {
+    @include base.label-md;
+
+    align-items: center;
+    background-color: base.$signature-dark-blue-900;
+    border: none;
+    color: base.$text-white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
+
+  &__menu--open {
+    @include base.label-md;
+
+    align-items: center;
+    background-color: base.$signature-dark-blue-900;
+    border: none;
+    color: base.$text-white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  &__menu--close {
+    @include base.label-md;
+
+    align-items: center;
+    background-color: base.$signature-dark-blue-900;
+    border: none;
+    color: base.$text-white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &:focus-visible {
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.125rem;
+    }
+  }
+}

@@ -1,0 +1,160 @@
+@use "../../../styles/base" as base;
+
+.visually-hidden {
+  border: none;
+  clip-path: inset(50%);
+  height: 0.063rem;
+  margin: -0.063rem;
+  overflow: hidden;
+  padding: base.$spacing-none;
+  position: absolute;
+  white-space: nowrap;
+  width: 0.063rem;
+}
+
+:host select.tomselected {
+  opacity: 0 !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
+
+.ts-wrapper.single {
+  max-width: 18rem;
+  width: 100%;
+
+  .ts-control {
+    @include base.label-md;
+
+    align-items: center;
+    border: none;
+    border-radius: base.$radius-md;
+    box-shadow:
+      0 0 0 0.063rem base.$signature-grey-500,
+      0 0.125rem 0 0 base.$signature-dark-blue-900;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    height: 3rem;
+    padding: base.$spacing-md base.$spacing-lg;
+    position: relative;
+
+    &:hover {
+      background-color: base.$white;
+      box-shadow:
+        0 0 0 0.063rem base.$black,
+        0 0.125rem 0 0 base.$signature-grey-900;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 0.125rem base.$signature-grey-900;
+      outline: 0.25rem solid #ffdb1b;
+      outline-offset: 0.25rem;
+    }
+
+    .item {
+      color: base.$text-primary;
+    }
+
+    &::after {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="%23141F26"/></svg>');
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      content: "";
+      height: 1.5rem;
+      pointer-events: none;
+      position: absolute;
+      right: base.$spacing-lg;
+      top: 50%;
+      transform: translateY(-50%) rotate(0deg);
+      transition:
+        transform 0.2s ease,
+        background-image 0.2s ease;
+      width: 1.5rem;
+    }
+
+    &:hover::after {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="%23D01678"/></svg>');
+    }
+  }
+
+  &.dropdown-active {
+    .ts-control {
+      &::after {
+        transform: translateY(-50%) rotate(180deg);
+      }
+
+      border-bottom-left-radius: base.$radius-none;
+      border-bottom-right-radius: base.$radius-none;
+    }
+  }
+}
+
+.ts-dropdown {
+  background-color: base.$white;
+  border-radius: base.$radius-none base.$radius-none base.$radius-md
+    base.$radius-md;
+  box-shadow: 0 0 0 0.125rem base.$signature-grey-900;
+  box-sizing: border-box;
+  margin-top: -0.063rem;
+  max-width: 18rem;
+  position: absolute;
+  width: 100% !important;
+  z-index: 20;
+
+  .ts-dropdown-content {
+    padding: 0;
+
+    .option {
+      @include base.label-md;
+
+      align-items: center;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: flex;
+      height: 3rem;
+      padding: base.$spacing-none base.$spacing-lg;
+      position: relative;
+
+      &:hover {
+        background-color: base.$signature-dark-blue-a100;
+        color: base.$text-link;
+      }
+
+      &.active {
+        background-color: base.$signature-dark-blue-a100;
+        color: base.$text-link;
+      }
+
+      &.focus-visible {
+        background-color: base.$highlight-orange-600;
+        color: base.$text-primary;
+      }
+
+      &:last-child {
+        border-bottom-left-radius: base.$radius-md;
+        border-bottom-right-radius: base.$radius-md;
+      }
+
+      &.selected {
+        background-color: base.$white;
+        color: base.$text-primary;
+
+        &::after {
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5.99998 10.78L3.21998 8.00002L2.27332 8.94002L5.99998 12.6667L14 4.66668L13.06 3.72668L5.99998 10.78Z" fill="%23141F26"/></svg>');
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: contain;
+          content: "";
+          display: inline-block;
+          height: 1rem;
+          position: absolute;
+          right: 0.75rem;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 1rem;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+@use "./breakpoints" as *;
+
+$font-family: "Source Sans 3";
+
+@mixin base-font(
+  $font-size,
+  $font-weight: 400,
+  $line-height: normal,
+  $text-decoration: none
+) {
+  font-family: $font-family;
+  font-size: $font-size;
+  font-style: normal;
+  font-weight: $font-weight;
+  line-height: $line-height;
+  text-decoration: $text-decoration;
+}
+
+@mixin heading-one {
+  @include base-font(2rem, 600, 2.313rem);
+
+  margin-block: 0;
+
+  @include respond-to(tablet) {
+    font-size: 3.375rem;
+    line-height: 3.375rem;
+  }
+}
+
+@mixin heading-two {
+  @include base-font(2rem, 600, 2.625rem);
+
+  margin-block: 0;
+
+  @include respond-to(tablet) {
+    font-size: 2.375rem;
+    line-height: 3.125rem;
+  }
+}
+
+@mixin heading-three {
+  @include base-font(1.625rem, 600, 2.188rem);
+
+  margin-block: 0;
+
+  @include respond-to(tablet) {
+    line-height: 2.25rem;
+  }
+}
+
+@mixin heading-four {
+  @include base-font(1.25rem, 600, 1.75rem);
+
+  margin-block: 0;
+}
+
+@mixin heading-five {
+  @include base-font(1.125rem, 600, 1.5rem);
+
+  margin-block: 0;
+}
+
+@mixin heading-six {
+  @include base-font(1.062rem, 600, 1.438rem);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-lg {
+  @include base-font(1.5rem, 400, 2.188rem);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-md {
+  @include base-font(1.062rem, 400, 1.563rem);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-md-bold {
+  @include base-font(1.062rem, 700, 1.563rem);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-md-weight($font-weight: 400) {
+  @include base-font(1.062rem, $font-weight, 1.563rem);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-md-link($font-weight: 400) {
+  @include base-font(1.062rem, $font-weight, 1.563rem, underline);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-address {
+  @include base-font(1.062rem, 400, 1.5rem);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-address-link {
+  @include base-font(1.062rem, 400, 1.5rem, underline);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-sm {
+  @include base-font(0.875rem, 400, 1.313rem);
+
+  margin-block: 0;
+}
+
+@mixin paragraph-sm-link {
+  @include base-font(0.875rem, 400, 1.5rem, underline);
+
+  margin-block: 0;
+}
+
+@mixin label-lg($font-weight: 400, $text-decoration: none) {
+  @include base-font(1.5rem, $font-weight, 1.5rem, $text-decoration);
+}
+
+@mixin label-md($font-weight: 400, $text-decoration: none) {
+  @include base-font(1.062rem, $font-weight, 1.063rem, $text-decoration);
+}
+
+@mixin label-md-bold($font-weight: 700, $text-decoration: none) {
+  @include base-font(1.062rem, $font-weight, 1.063rem, $text-decoration);
+}
+
+@mixin label-md-link($font-weight: 400, $text-decoration: underline) {
+  @include base-font(1.062rem, $font-weight, 1.063rem, $text-decoration);
+}
+
+@mixin label-sm($font-weight: 400, $text-decoration: none) {
+  @include base-font(0.875rem, $font-weight, normal, $text-decoration);
+}
+
+@mixin label-xs($font-weight: 400, $text-decoration: none) {
+  @include base-font(0.75rem, $font-weight, 0.75rem, $text-decoration);
+}

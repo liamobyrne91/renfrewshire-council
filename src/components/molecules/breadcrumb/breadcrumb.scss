@@ -1,0 +1,57 @@
+@use "../../../styles/base" as base;
+
+.breadcrumb {
+  align-items: flex-start;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: calc(base.$spacing-xxs + base.$spacing-xl) base.$spacing-xl;
+
+  &__link {
+    @include base.label-md;
+
+    display: none;
+
+    a {
+      @include base.link;
+
+      color: base.$text-link;
+    }
+
+    &:nth-last-child(2) {
+      align-items: center;
+      display: inline-flex;
+
+      &::before {
+        content: "<";
+        color: base.$text-link;
+        padding: base.$spacing-none base.$spacing-xs base.$spacing-none
+          base.$spacing-md;
+
+        @include base.respond-to(tablet) {
+          display: none;
+        }
+      }
+    }
+
+    @include base.respond-to(tablet) {
+      display: inline-flex;
+
+      &::before {
+        content: "";
+      }
+
+      &::after {
+        content: ">";
+        color: base.$text-link;
+        padding: base.$spacing-none base.$spacing-md base.$spacing-none
+          base.$spacing-xs;
+      }
+
+      &:last-child::after {
+        content: "";
+        padding: base.$spacing-none;
+      }
+    }
+  }
+}
